@@ -51,6 +51,8 @@ STRIPE_API_KEY = os.environ.get("STRIPE_API_KEY", "")
 STRIPE_API     = "https://api.stripe.com"
 
 INQUIRY_EMAIL  = "vvsimenok@hotmail.com"
+# Newsletter sign-up: opens the Substack page, which shows the subscribe box.
+NEWSLETTER_URL = "https://vvsimenok.substack.com/"
 
 SITE_TITLE     = "Vladimir Vladislav Simenok"
 IG_HANDLE      = "vvsimenok"        # primary (art) account \u2014 shown in nav, masthead, footer
@@ -361,6 +363,7 @@ def render(paintings, drawings, prints):
         prints=render_print_cards(prints),
         year=year,
         email=e(INQUIRY_EMAIL),
+        newsletter_url=e(NEWSLETTER_URL),
         paintings_count=len(paintings),
         drawings_count=len(drawings),
         prints_count=len(prints),
@@ -378,7 +381,7 @@ TEMPLATE = r"""<!doctype html>
 <meta property="og:title" content="$site_title">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
   :root {
     --cream: #f7f6f3;
@@ -388,13 +391,15 @@ TEMPLATE = r"""<!doctype html>
     --ink-faint: #a09a90;
     --accent: #1a1815;
     --border: #1a1815;
+    --font-head: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Lora", Georgia, serif;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
     background: var(--cream);
     color: var(--ink);
-    font-family: "EB Garamond", "Times New Roman", serif;
+    font-family: var(--font-body);
     font-size: 18px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
@@ -417,7 +422,7 @@ TEMPLATE = r"""<!doctype html>
   nav {
     display: flex; justify-content: center;
     gap: 32px; padding: 24px 0 48px;
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-head);
     font-size: 14px; font-weight: 500;
     letter-spacing: 0.2em; text-transform: uppercase;
   }
@@ -437,14 +442,14 @@ TEMPLATE = r"""<!doctype html>
     border-bottom: 1px solid var(--ink);
   }
   .masthead h1 {
-    font-family: "Instrument Serif", serif;
+    font-family: var(--font-head);
     font-weight: 400; font-style: italic;
     font-size: clamp(42px, 8vw, 72px);
     letter-spacing: -0.02em; line-height: 1;
   }
   .masthead-handle {
     display: inline-block; margin-top: 14px;
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-head);
     font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase;
     color: var(--ink-soft); text-decoration: none;
     border-bottom: 1px solid transparent;
@@ -453,7 +458,7 @@ TEMPLATE = r"""<!doctype html>
   .masthead-handle:hover { color: var(--ink); border-bottom-color: var(--ink); }
   .shop-note {
     text-align: center; margin: -20px 0 28px;
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-head);
     font-size: 13px; letter-spacing: 0.12em;
     color: var(--ink-soft); font-style: italic;
   }
@@ -480,7 +485,7 @@ TEMPLATE = r"""<!doctype html>
   .about p:last-child { margin-bottom: 0; }
   .bio-links {
     font-style: normal !important;
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-head);
     font-size: 13px !important; letter-spacing: 0.15em; text-transform: uppercase;
     margin-top: 28px !important;
   }
@@ -495,13 +500,13 @@ TEMPLATE = r"""<!doctype html>
     border-top: 1px solid var(--ink);
   }
   .section-title h2 {
-    font-family: "Instrument Serif", serif;
+    font-family: var(--font-head);
     font-weight: 400; font-style: italic;
     font-size: clamp(28px, 5vw, 44px);
     letter-spacing: -0.015em;
   }
   .section-title .count {
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-head);
     font-size: 12px; letter-spacing: 0.3em;
     text-transform: uppercase; color: var(--ink-faint);
     margin-top: 4px;
@@ -540,19 +545,19 @@ TEMPLATE = r"""<!doctype html>
     display: flex; flex-direction: column; gap: 6px;
   }
   .card-info h3 {
-    font-family: "Instrument Serif", serif;
+    font-family: var(--font-head);
     font-weight: 400; font-style: italic;
     font-size: 22px; letter-spacing: -0.01em;
     line-height: 1.15;
     text-transform: uppercase;
   }
   .card-size {
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-head);
     font-size: 12px; letter-spacing: 0.25em;
     text-transform: uppercase; color: var(--ink-faint);
   }
   .badge {
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-head);
     font-size: 11px; letter-spacing: 0.2em;
     text-transform: uppercase; display: inline-block;
     padding: 2px 10px;
@@ -563,7 +568,7 @@ TEMPLATE = r"""<!doctype html>
   }
   .cta {
     display: inline-block; width: fit-content;
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-head);
     font-size: 13px; font-weight: 600;
     letter-spacing: 0.2em; text-transform: uppercase;
     color: var(--cream); background: var(--ink);
@@ -574,7 +579,7 @@ TEMPLATE = r"""<!doctype html>
   }
   .cta:hover { background: transparent; color: var(--ink); }
   .cta-price {
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-head);
     font-size: 15px; font-weight: 500;
     letter-spacing: 0.1em; color: var(--ink-soft);
   }
@@ -584,11 +589,17 @@ TEMPLATE = r"""<!doctype html>
     padding: 48px 0;
   }
 
+  .newsletter { text-align: center; padding: 8px 0 56px; }
+  .newsletter p {
+    font-size: 17px; color: var(--ink-soft); font-style: italic; margin-bottom: 20px;
+  }
+  .newsletter .cta { margin-top: 0; }
+
   footer {
     border-top: 1px solid var(--ink);
     padding: 32px 0 0;
     text-align: center;
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-head);
     font-size: 12px; letter-spacing: 0.25em;
     text-transform: uppercase; color: var(--ink-faint);
     display: flex; flex-direction: column; gap: 8px;
@@ -700,6 +711,11 @@ TEMPLATE = r"""<!doctype html>
     <h2>Artist Statement</h2>
   </div>
   <section class="about">$statement</section>
+
+  <section class="newsletter">
+    <p>Occasional letters with new work, studio notes and travel stories.</p>
+    <a class="cta" href="$newsletter_url" target="_blank" rel="noopener">Subscribe</a>
+  </section>
 
   <footer>
     <span><a href="https://instagram.com/$ig_handle">@$ig_handle</a></span>
